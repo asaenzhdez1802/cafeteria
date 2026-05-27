@@ -4,59 +4,47 @@ class Program
 {
     static void Main(string[] args)
     {
-        // V
+        
         string nombre, tamaño;
         double precio;
 
-        
-        Console.WriteLine("Ingrese el nombre de la bebida 1:");
-        nombre = Console.ReadLine();
+        List<Bebida> pedido = new List<Bebida>();
+        pedido.Add(new BebidaCaliente("Cafe Americano", "Grande", 45.50, 90f));
+        pedido.Add(new BebidaCaliente("Chocolate Caliente", "Mediano", 50.00, 85));
+        pedido.Add(new BebidaFria("Frape de Capuchino", "Grande", 65.00, 5));
+        pedido.Add(new BebidaFria("Cafe Frio", "Grande", 40.50, 6));
+        pedido.Add(new BebidaFria("Té ", "Grande", 35.00, 4));
 
-        Console.WriteLine("Ingrese el tamaño:");
-        tamaño = Console.ReadLine();
 
-        Console.WriteLine("Ingrese el precio:");
-        precio = Convert.ToDouble(Console.ReadLine());
+        foreach (Bebida bebida in pedido)
+        {
+            
+            Console.WriteLine(bebida.Preparar());
 
-        Bebida bebida1 = new Bebida(nombre, tamaño, precio);
+            if (bebida is BebidaCaliente caliente)
+            {
+                if (caliente.Temperatura > 88)
+                {
+                    Console.WriteLine("¡Cuidado, su bebida esta MUY Caliente!");
+                }
+            }
 
-        
-        Console.WriteLine("\nIngrese el nombre de la bebida 2:");
-        nombre = Console.ReadLine();
+            Console.WriteLine();
+        }
 
-        Console.WriteLine("Ingrese el tamaño:");
-        tamaño = Console.ReadLine();
+        double total = 0;
 
-        Console.WriteLine("Ingrese el precio:");
-        precio = Convert.ToDouble(Console.ReadLine());
+        foreach (Bebida bebida in pedido)
+        {
+            total += bebida.Precio;
+        }
 
-        Bebida bebida2 = new Bebida(nombre, tamaño, precio);
+        Console.WriteLine("TOTAL DEL PEDIDO: $" + total);
 
-        
-        Console.WriteLine("\nIngrese el nombre de la bebida 3:");
-        nombre = Console.ReadLine();
+        Console.ReadKey();
 
-        Console.WriteLine("Ingrese el tamaño:");
-        tamaño = Console.ReadLine();
 
-        Console.WriteLine("Ingrese el precio:");
-        precio = Convert.ToDouble(Console.ReadLine());
 
-        Bebida bebida3 = new Bebida(nombre, tamaño, precio);
 
-        
-        bebida1.AplicarDescuento(10);
-
-       
-        Console.WriteLine("\n Preparación");
-        bebida1.Preparar();
-        bebida2.Preparar();
-        bebida3.Preparar();
-
-        
-        Console.WriteLine("\n Descripción de bebida");
-        bebida1.MostrarDescripcion();
-        bebida2.MostrarDescripcion();
-        bebida3.MostrarDescripcion();
     }
 }
